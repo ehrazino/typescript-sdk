@@ -1,0 +1,20 @@
+{
+  "name": "ehrazino",
+  "version": "1.0.0",
+  "description": "Ehrazino web services SDK for Node.js",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "example": "tsc && node dist/example.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.0.0"
+  }
+}

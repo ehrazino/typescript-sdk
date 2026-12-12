@@ -1,0 +1,32 @@
+// این فایل را generate-sdks.ts ساخته است؛ دستی ویرایش نکنید.
+
+import { request, type EhrazinoResult, type FileInput, type RequestOptions } from '../core.js';
+
+export interface FoundCarOptions extends RequestOptions {
+  /** شمارهٔ کلاسهٔ آگاهی. شمارهٔ کلاسهٔ پرونده در آگاهی. دست‌کم یکی از این و کلاسهٔ کلانتری لازم است. */
+  agahiCaseNumber?: string;
+  /** شمارهٔ کلاسهٔ کلانتری. شمارهٔ کلاسهٔ پرونده در کلانتری. دست‌کم یکی از این و کلاسهٔ آگاهی لازم است. */
+  kalantariCaseNumber?: string;
+}
+
+/**
+ * استعلام خودروی کشف‌شده
+ *
+ * POST /api/v1/found-car/
+ * @param vin شمارهٔ شاسی (VIN). شمارهٔ شاسی یا تنه، پنج تا ۲۵ نویسهٔ لاتین و رقم؛ فاصله و خط تیره برداشته می‌شوند.
+ */
+export async function foundCar(vin: string, options: FoundCarOptions = {}): Promise<EhrazinoResult> {
+  return request(
+    'POST',
+    '/api/v1/found-car/',
+    {
+      "vin": vin,
+      "agahiCaseNumber": options.agahiCaseNumber,
+      "kalantariCaseNumber": options.kalantariCaseNumber,
+    },
+    {
+
+    },
+    options,
+  );
+}
